@@ -15,16 +15,31 @@ class environment:
                 p_to_c=self.center-self.pos
                 two_length=np.concatenate((p_to_go,p_to_c))
                 return two_length
+            
+    def step(self,action):
+        length=np.linalg.norm(action)
+        if length>= MAX_STEP:
+            gap=MAX_STEP/length
+            action=action*gap
+        return action
+
+    
 if __name__ == "__main__":
     env=environment()
-    for _ in range(3):
-        state=env.reset()
-        pos=env.pos
-        center=env.center
-        goal=env.goal
-        contact=False #衝突したか
-        if np.linalg.norm(pos - center) <= HURDLE_RANGE:
-            contact = True
-        print(contact)
-        print(state)
-        print(state.shape)
+    state=env.reset()
+    pos=env.pos
+    center=env.center
+    goal=env.goal
+    contact=False #衝突したか
+    if np.linalg.norm(pos - center) <= HURDLE_RANGE:
+        contact = True
+    print(contact)
+    print(state)
+    print(state.shape)
+    dx,dy=state[0],state[1]
+    action=np.array([dx,dy])
+    print(action.shape)
+    one_step=env.step(action)
+    print(action)
+    print(one_step)
+    print(np.linalg.norm(one_step))
