@@ -1,4 +1,4 @@
-# 円に着いた直後の1歩で、Attention がどの時刻を見ているかを調べる
+# 円に入った瞬間と、回っている途中(5歩後、10歩後)で、Attention がどの時刻を見ているかを調べる
 # 例: uv run python check_attn.py mix
 import os, sys
 import numpy as np
@@ -27,36 +27,41 @@ def attn_last_row(x):
         h = h + blk.ffn(blk.ln2(h))
     return torch.stack(rows)                             # (層, T)
 
+OFFSETS = [0, 5, 10]   # 円に入った瞬間、5歩後、10歩後(回っている途中)
 np.random.seed(123)
 env = environment()
-res = []      # (層, [今, 直前4つ, 最初の5つ, 残り], 均等なら)
-curves = []
+res = {k: [] for k in OFFSETS}   # k -> [(層, [今, 直前4つ, 最初の5つ, 残り])]
+curves = []                       # 入った瞬間の例(図用)
 for n in range(200):
     state = env.reset()
     hist = []
     done = False
+    entry = None                  # 円に入った歩(hist の長さ)
     while not done:
         hist.append((state - mean) / std)
         x = torch.tensor(np.array(hist[-bs:]), dtype=torch.float32)[None]
         with torch.no_grad():
             pred, _ = model(x)
-            # 円(中心から0.32)に入った最初の1歩で、Attention を記録
-            if np.linalg.norm(env.pos - env.center) <= HURDLE_RANGE + 0.1 + MAX_STEP and len(hist) >= 10:
+            # 円(中心から0.32)に入った最初の1歩を覚える
+            if entry is None and np.linalg.norm(env.pos - env.center) <= HURDLE_RANGE + 0.1 + MAX_STEP and len(hist) >= 10:
+                entry = len(hist)
+            if entry is not None and len(hist) - entry in OFFSETS:
                 P = attn_last_row(x).numpy()            # (層, T)
-                T = P.shape[1]
                 parts = np.stack([P[:, -1], P[:, -5:-1].sum(1), P[:, :5].sum(1), P[:, 5:-5].sum(1)], 1)
-                res.append((parts, 1 / T))
-                curves.append(P.mean(0))
-                break
+                res[len(hist) - entry].append(parts)
+                if len(hist) == entry:
+                    curves.append(P.mean(0))
+                if len(hist) - entry == OFFSETS[-1]:
+                    break
         state, done, _ = env.step(pred[0, -1].numpy() * MAX_STEP)
 
-parts = np.mean([p for p, _ in res], axis=0)            # (層, 4)
-uni = np.mean([u for _, u in res])
-print(f"[{tag}] 円に着いた直後の1歩 {len(res)}本の平均(長さ T の平均 {np.mean([len(c) for c in curves]):.1f})")
-print(f"  均等に見ていたら、1つの時刻あたり {uni:.3f}")
-print("  層   今の時刻   直前の4つ   最初の5つ   その他")
-for l, p in enumerate(parts):
-    print(f"  {l}    {p[0]:.3f}      {p[1]:.3f}       {p[2]:.3f}       {p[3]:.3f}")
+print(f"[{tag}] 最後の層で「今+直前4つ」に向けた割合(残りは昔の時刻)")
+for k in OFFSETS:
+    parts = np.mean(res[k], axis=0)                     # (層, 4)
+    print(f"  円に入って{k:2d}歩後  {parts[-1, 0] + parts[-1, 1]:.3f}  ({len(res[k])}本)")
+print("  層ごとの内訳(入った瞬間)  層   今   直前の4つ   最初の5つ   その他")
+for l, p in enumerate(np.mean(res[0], axis=0)):
+    print(f"                             {l}  {p[0]:.3f}   {p[1]:.3f}       {p[2]:.3f}       {p[3]:.3f}")
 
 # 1つ例を描く(T が中くらいのもの)
 c = sorted(curves, key=len)[len(curves) // 2]
