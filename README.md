@@ -27,6 +27,7 @@ W7:  状態   → Linear           → [Block × 4] → 動作 (dx, dy)(回帰)
 | W5 | わざと過学習させる | 一番効いた対策はデータ増量。過学習はモデルの大きさとデータ量の釣り合いで決まる | [W5](all_src/W5) | [記事](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w5) |
 | W6 | 入口を画像パッチに差し替える、トークナイザを比べる | 胴体はそのままで MNIST の val 正解率 96.3% | [W6](all_src/W6) | [記事](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w6) |
 | W7 | 出口を動作に差し替え、模倣学習で点を動かす | 左右のお手本を混ぜると、過去を見るモデル(到着 24.8%)より、いまだけ見るモデル(88.7%)が強かった | [W7](all_src/W7) | [記事](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w7) |
+| W8 | 8週間をまとめる | 大きくすれば良くなるのは、足りないところを大きくしたときだけ。LLM では過去の文章が状態、Physical AI では状態は環境の側にある | [W8](all_src/W8) | [記事](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w8) |
 
 各週の詳しい結果と「症状 → 原因」の表は、それぞれのフォルダの README にあります。
 
@@ -37,7 +38,7 @@ Transformer0-1/
 ├── README.md          # このファイル
 ├── all_src/           # コード(uv で実行)
 │   ├── pyproject.toml
-│   └── W1/ … W7/      # 週ごとのコードと README
+│   └── W1/ … W8/      # 週ごとのコードと README
 ├── articles/          # Zenn の記事
 └── images/            # 記事で使う図
 ```
@@ -187,4 +188,6 @@ uv run python train_policy.py --data left   # 例:W7 の学習
 - 「LLMとPhysical AIの違い」を自分の言葉で説明する
 - README を書く（面接で見せられる状態にする）
 - 余力があれば "Attention is All You Need" を通読（**この順序が重要**）
+
+- zenn:[W8_article](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w8)
 
