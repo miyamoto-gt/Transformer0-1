@@ -1,3 +1,58 @@
+# Transformer0-1
+
+Transformer をゼロから実装し、壊し、差し替えて理解する8週間の記録です。
+W2 で作った小さな GPT の胴体(`Block`)を固定したまま、入口と出口だけを付け替えて、文字・画像・ロボットの動作まで扱いました。
+
+```
+W2:  文字ID → 埋め込み表       → [Block × 4] → 次の文字(65クラス)
+W6:  画像   → パッチ + Linear  → [Block × 4] → 数字(10クラス)
+W7:  状態   → Linear           → [Block × 4] → 動作 (dx, dy)(回帰)
+                                 └─ 同じ ─┘
+```
+
+## 進め方
+
+- 実行する前に結果を予想し、外れたら理由を調べる
+- 1か所ずつ変えて比べる
+- つまずいたところは「症状 → 原因」の表に残す
+
+## 週ごとの成果
+
+| 週 | やったこと | 分かったこと(数字) | コード | 記事 |
+|---|---|---|---|---|
+| W1 | numpy で Attention を手で書く | √d で割るのは、スコアの分散 d を 1 に戻すため。万能ではない | [W1](all_src/W1) | [記事](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w1) |
+| W2 | FFN・残差・LayerNorm を足して GPTMini を作る | 215,873 パラメータ、tiny_shakespeare で val loss 1.83 | [W2](all_src/W2) | [記事](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w2) |
+| W3 | 学習を6通りに壊す | 6つ中5つは「val loss を見ていれば安心」が通用しなかった | [W3](all_src/W3) | [1](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w3-1) / [2](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w3-2) / [3](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w3-3) |
+| W4 | 出口の損失を CE から MSE に差し替える | 正解率はほぼ同じ(46.3% → 45.4%)でも、val CE は 0.19 悪化 | [W4](all_src/W4) | [記事](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w4) |
+| W5 | わざと過学習させる | 一番効いた対策はデータ増量。過学習はモデルの大きさとデータ量の釣り合いで決まる | [W5](all_src/W5) | [記事](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w5) |
+| W6 | 入口を画像パッチに差し替える、トークナイザを比べる | 胴体はそのままで MNIST の val 正解率 96.3% | [W6](all_src/W6) | [記事](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w6) |
+| W7 | 出口を動作に差し替え、模倣学習で点を動かす | 左右のお手本を混ぜると、過去を見るモデル(到着 24.8%)より、いまだけ見るモデル(88.7%)が強かった | [W7](all_src/W7) | [記事](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w7) |
+
+各週の詳しい結果と「症状 → 原因」の表は、それぞれのフォルダの README にあります。
+
+## ディレクトリ構造
+
+```
+Transformer0-1/
+├── README.md          # このファイル
+├── all_src/           # コード(uv で実行)
+│   ├── pyproject.toml
+│   └── W1/ … W7/      # 週ごとのコードと README
+├── articles/          # Zenn の記事
+└── images/            # 記事で使う図
+```
+
+## 実行方法
+
+```bash
+cd all_src
+uv sync
+cd W7
+uv run python train_policy.py --data left   # 例:W7 の学習
+```
+
+各週の実行方法は、それぞれの README を見てください。
+
 ## 週ごとの計画
 
 ### Week 1｜Attention を手で書く
@@ -115,6 +170,8 @@
 - 障害物を左右両方から回るお手本を混ぜて、**平均を取って突っ込む**現象を見る
 
 **環境を凝らない。点が動けば目的は達成。**
+
+- zenn:[W7_article](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w7)
 
 ---
 
