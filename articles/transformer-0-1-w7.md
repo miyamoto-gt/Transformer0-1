@@ -2,7 +2,7 @@
 title: "Transformerで模倣学習:左右のお手本を混ぜたら、過去を見ないモデルのほうが強かった"
 emoji: "🤖"
 type: "tech"
-topics: ["transformer", "pytorch", "模倣学習", "機械学習", "ロボット"]
+topics: ["transformer", "pytorch", "模倣学習", "ロボット", "transformer0to1"]
 published: true
 ---
 

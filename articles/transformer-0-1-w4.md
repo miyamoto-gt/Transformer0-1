@@ -2,7 +2,7 @@
 title: "Transformerの出口を差し替えた:MSEは正解率が同じでもCEで0.19負けた"
 emoji: "🎯"
 type: "tech"
-topics: ["transformer", "pytorch", "機械学習", "deeplearning"]
+topics: ["transformer", "pytorch", "機械学習", "deeplearning", "transformer0to1"]
 published: true
 ---
 

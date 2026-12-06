@@ -2,7 +2,7 @@
 title: "numpyでAttentionを実装したら、√dで割るのは万能ではなかった"
 emoji: "🔍"
 type: "tech"
-topics: ["transformer", "numpy", "深層学習", "機械学習"]
+topics: ["transformer", "numpy", "深層学習", "機械学習", "transformer0to1"]
 published: true
 ---
 

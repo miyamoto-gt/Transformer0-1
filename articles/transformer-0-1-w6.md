@@ -2,7 +2,7 @@
 title: "テキストと画像を同じ形にする"
 emoji: "🧩"
 type: "tech"
-topics: ["transformer", "pytorch", "tokenizer", "vit", "機械学習"]
+topics: ["transformer", "pytorch", "vit", "機械学習", "transformer0to1"]
 published: true
 ---
 

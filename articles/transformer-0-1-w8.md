@@ -2,7 +2,7 @@
 title: "8週間でTransformerをどう理解したか:大きくすれば良くなるのは、足りないところだけ"
 emoji: "🧭"
 type: "tech"
-topics: ["transformer", "pytorch", "機械学習", "深層学習", "模倣学習"]
+topics: ["transformer", "pytorch", "機械学習", "模倣学習", "transformer0to1"]
 published: true
 ---
 
@@ -132,3 +132,17 @@ LLM では、過去の文章そのものが「状態」である。Physical AI �
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762):Transformer の元論文
 - [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361)
 - [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556)
+
+## シリーズ記事一覧
+
+Transformer0-1 シリーズの記事を週の順に並べる。
+
+- W1:[numpyでAttentionを実装したら、√dで割るのは万能ではなかった](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w1)
+- W2:[Transformerを実装して、効かなかったものを3つ記録した ― GPTMini/tiny_shakespeare](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w2)
+- W3 第1回:[学習が「うまくいっている」とは何か ― Week3 第1回:4つの物差し](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w3-1)
+- W3 第2回:[違うバグが同じ曲線を描く ― Week3 第2回:学習率・データ・構造](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w3-2)
+- W3 第3回:[lossが下がるほど壊れていく ― Week3 第3回:mask削除と過学習](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w3-3)
+- W4:[Transformerの出口を差し替えた:MSEは正解率が同じでもCEで0.19負けた](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w4)
+- W5:[Transformerをわざと過学習させて、原因と対策を数字で比べた](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w5)
+- W6:[テキストと画像を同じ形にする](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w6)
+- W7:[Transformerで模倣学習:左右のお手本を混ぜたら、過去を見ないモデルのほうが強かった](https://zenn.dev/miyamoto_gt/articles/transformer-0-1-w7)
