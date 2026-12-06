@@ -2,7 +2,7 @@
 title: "8週間でTransformerをどう理解したか:大きくすれば良くなるのは、足りないところだけ"
 emoji: "🧭"
 type: "tech"
-topics: ["transformer", "pytorch", "機械学習", "模倣学習", "transformer0to1"]
+topics: ["transformer", "pytorch", "機械学習", "深層学習", "模倣学習"]
 published: true
 ---
 

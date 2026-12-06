@@ -2,7 +2,7 @@
 title: "Transformerを実装して、効かなかったものを3つ記録した ― GPTMini/tiny_shakespeare"
 emoji: "🧱"
 type: "tech"
-topics: ["transformer", "pytorch", "深層学習", "機械学習", "transformer0to1"]
+topics: ["transformer", "pytorch", "深層学習", "機械学習"]
 published: true
 ---
 

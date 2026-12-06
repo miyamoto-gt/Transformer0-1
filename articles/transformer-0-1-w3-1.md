@@ -2,7 +2,7 @@
 title: "学習が「うまくいっている」とは何か ― Week3 第1回:4つの物差し"
 emoji: "📏"
 type: "tech"
-topics: ["transformer", "pytorch", "深層学習", "機械学習", "transformer0to1"]
+topics: ["transformer", "pytorch", "深層学習", "機械学習"]
 published: true
 ---
 

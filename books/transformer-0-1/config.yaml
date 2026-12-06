@@ -1,0 +1,17 @@
+title: "Transformer0-1:8週間でTransformerを0から組み立てた記録"
+summary: "小さなGPTを0から実装し、胴体を変えずに入口と出口を付け替えながら、8週間で何が効いて何が効かなかったかを数字で確かめた記録の目次。各チャプターは要約と、本編の記事へのリンクからなる。"
+topics: ["transformer", "pytorch", "機械学習", "深層学習", "模倣学習"]
+published: true
+price: 0
+chapters:
+  - intro
+  - w1
+  - w2
+  - w3-1
+  - w3-2
+  - w3-3
+  - w4
+  - w5
+  - w6
+  - w7
+  - w8

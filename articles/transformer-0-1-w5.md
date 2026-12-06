@@ -2,7 +2,7 @@
 title: "Transformerをわざと過学習させて、原因と対策を数字で比べた"
 emoji: "📉"
 type: "tech"
-topics: ["機械学習", "pytorch", "transformer", "過学習", "transformer0to1"]
+topics: ["機械学習", "pytorch", "transformer", "過学習", "深層学習"]
 published: true
 ---
 

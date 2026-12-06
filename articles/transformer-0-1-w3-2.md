@@ -2,7 +2,7 @@
 title: "違うバグが同じ曲線を描く ― Week3 第2回:学習率・データ・構造"
 emoji: "🔍"
 type: "tech"
-topics: ["transformer", "pytorch", "深層学習", "機械学習", "transformer0to1"]
+topics: ["transformer", "pytorch", "深層学習", "機械学習"]
 published: true
 ---
 

@@ -2,7 +2,7 @@
 title: "lossが下がるほど壊れていく ― Week3 第3回:mask削除と過学習"
 emoji: "📉"
 type: "tech"
-topics: ["transformer", "pytorch", "深層学習", "機械学習", "transformer0to1"]
+topics: ["transformer", "pytorch", "深層学習", "機械学習"]
 published: true
 ---
 
